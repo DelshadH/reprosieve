@@ -235,3 +235,15 @@ Observed facts: Both platform jobs executed the explicit trust command from clea
 Decision: accept the exact-head RS-G10 proof and supersede the earlier remediation proof.
 Ending commit: pending evidence-registration commit
 Manual item: none
+
+## 2026-08-20T18:14:13Z — RS-010 — OpenAI Agents SDK 0.19 maintenance
+Objective: Prove that the public tracing adapter preserves capture, redaction-before-write, exporter replacement, fail-closed behavior, and offline-predicate boundaries on OpenAI Agents SDK 0.19.4 before widening the supported range.
+Starting commit: 21c2de445f95a20e3886ce734dc0397d0c8b882b
+Deadline state: post-release maintenance; original graph complete
+Approach: Add an explicit failing boundary test, exercise the real public SDK fixture on the 0.18.3 floor and 0.19.4 ceiling, then review and pin safe dependency/action updates by full commit SHA.
+Commands: temporary 0.19.4 probe worktree; `python -m pytest` focused compatibility/privacy suite; `python -m scripts.verify`; `python -m pip_audit --strict --requirement requirements-audit.txt`; Bandit; secret/policy checks; license inventory
+Result: passed locally; exact-head CI pending
+Observed facts: PyPI reports ReproSieve 0.1.0a4 and openai-agents 0.19.4. The temporary ceiling probe passed 92 tests plus 2 subtests and all security checks. The maintained branch passed 113 focused tests plus 2 subtests, then 187 tests plus 5 subtests, Ruff, strict mypy, the immutable contract self-tests, vulnerability audit, Bandit, policy checks, reviewed secret baseline, and license inventory. PR #23 failed only because its dependency-only edit left the runtime boundary at `<0.19`; PR #21 failed only its deliberate old publishing-action pin assertion.
+Decision: accept 0.19.4 as the reviewed ceiling, keep 0.20+ fail-closed, retain the offline-predicate 0.1 claim, and continue to clean-commit package/demo/release gates plus exact-head CI.
+Ending commit: pending implementation commit
+Manual item: none

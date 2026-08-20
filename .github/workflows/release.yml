@@ -89,7 +89,7 @@ jobs:
         working-directory: release-proof
         run: sha256sum --check SHA256SUMS
       - name: Attest primary wheel, sdist, checksums, and SBOM
-        uses: actions/attest@f7c74d28b9d84cb8768d0b8ca14a4bac6ef463e6 # v3.2.0
+        uses: actions/attest@508db95dd578ae2727ebd6217d5ba78e4fbda05d # v4.2.1
         with:
           subject-path: |
             release-proof/reprosieve-*.whl
@@ -150,7 +150,7 @@ jobs:
             --output "$GITHUB_OUTPUT"
       - name: Publish artifact-bound distributions to PyPI
         if: steps.registry_state.outputs.publish_required == 'true'
-        uses: pypa/gh-action-pypi-publish@ba38be9e461d3875417946c167d0b5f3d385a247 # release/v1
+        uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
         with:
           packages-dir: dist
           print-hash: true

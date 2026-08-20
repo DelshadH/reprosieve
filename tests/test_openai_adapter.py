@@ -1,10 +1,13 @@
 from __future__ import annotations
 
 import json
+from importlib.metadata import version as package_version
 from pathlib import Path
 from typing import Any, ClassVar
 
 import pytest
+
+import reprosieve.adapters.openai_agents as openai_agents_adapter
 
 agents = pytest.importorskip("agents", reason="openai extra is required for adapter proof")
 from agents import (
@@ -207,4 +210,21 @@ def test_multiple_completed_traces_never_publish_a_partial_capture(tmp_path: Pat
 
 
 def test_supported_sdk_range_matches_installed_release() -> None:
-    assert ensure_supported_agents_version() == "0.18.3"
+    assert ensure_supported_agents_version() == package_version("openai-agents")
+
+
+def test_supported_sdk_range_includes_reviewed_0_19_releases(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(openai_agents_adapter, "version", lambda _name: "0.19.4")
+
+    assert ensure_supported_agents_version() == "0.19.4"
+
+
+def test_supported_sdk_range_still_rejects_unreviewed_0_20_releases(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(openai_agents_adapter, "version", lambda _name: "0.20.0")
+
+    with pytest.raises(RuntimeError, match="outside the supported range"):
+        ensure_supported_agents_version()

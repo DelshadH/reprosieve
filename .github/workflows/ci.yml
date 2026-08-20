@@ -48,6 +48,24 @@ jobs:
           path: ${{ runner.temp }}/rs-g13-proof
           if-no-files-found: error
           retention-days: 7
+  sdk-floor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      RUNSIEVE_EVIDENCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ env.RUNSIEVE_EVIDENCE_COMMIT }}
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -e ".[dev]"
+      - name: Install supported SDK floor
+        run: python -m pip install "openai-agents==0.18.3"
+      - run: python -m pytest
   security:
     runs-on: ubuntu-latest
     timeout-minutes: 10

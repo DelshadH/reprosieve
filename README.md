@@ -38,7 +38,7 @@ hash-addressed capsule with an independent 1-minimality proof.
 ## Supported path
 
 - Python 3.11, 3.12, and 3.13.
-- `openai-agents>=0.18.3,<0.19`; CI tests 0.18.3.
+- `openai-agents>=0.18.3,<0.20`; CI tests the 0.18.3 floor and 0.19.4 ceiling.
 - One completed SDK trace captured through the public `TracingProcessor` API.
 - Embedded Python predicates. ReproSieve invokes them with a direct argument vector,
   a clean temporary directory, provider keys removed, bounded time/output/process
@@ -54,7 +54,7 @@ hash-addressed capsule with an independent 1-minimality proof.
 | Surface | Supported |
 |---|---|
 | Python | 3.11, 3.12, 3.13 |
-| Capture SDK | `openai-agents>=0.18.3,<0.19` |
+| Capture SDK | `openai-agents>=0.18.3,<0.20` |
 | Standalone reproduction | Linux and macOS |
 | Input safety claim | Synthetic or disposable data only |
 
