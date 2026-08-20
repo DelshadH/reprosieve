@@ -11,7 +11,7 @@ reproduction or regression fixture.
 
 ## Capture
 
-The first adapter supports `openai-agents>=0.18.3,<0.19`. It implements the
+The first adapter supports `openai-agents>=0.18.3,<0.20`. It implements the
 public synchronous `TracingProcessor` callbacks and installs with
 `set_trace_processors()` by default. That replaces the SDK backend exporter.
 Keeping another exporter requires the explicit `--retain-sdk-exporter` option.

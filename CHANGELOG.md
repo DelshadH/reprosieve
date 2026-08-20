@@ -2,6 +2,14 @@
 
 All notable changes will be recorded here.
 
+## Unreleased
+
+- Extended the reviewed OpenAI Agents SDK capture range through 0.19.x after
+  public-processor, exporter-replacement, privacy, hostile-input, and offline
+  predicate-boundary tests passed on 0.19.4; 0.20 and newer still fail closed.
+- Updated Hypothesis to 6.163.0 and refreshed the fully pinned attestation and
+  PyPI publishing actions after reviewing their signed upstream commits.
+
 ## 0.1.0a4 - launch polish
 
 - Added `reprosieve demo`, a core-only, zero-input synthetic demonstration that

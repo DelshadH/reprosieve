@@ -29,7 +29,7 @@ except ImportError:  # The adapter remains importable when the optional SDK extr
 
 
 _MINIMUM_VERSION = (0, 18, 3)
-_MAXIMUM_VERSION = (0, 19, 0)
+_MAXIMUM_VERSION = (0, 20, 0)
 
 
 @dataclass(slots=True)

@@ -235,3 +235,15 @@ Observed facts: Both platform jobs executed the explicit trust command from clea
 Decision: accept the exact-head RS-G10 proof and supersede the earlier remediation proof.
 Ending commit: pending evidence-registration commit
 Manual item: none
+
+## 2026-08-20T18:14:13Z — RS-010 — OpenAI Agents SDK 0.19 maintenance
+Objective: Prove that the public tracing adapter preserves capture, redaction-before-write, exporter replacement, fail-closed behavior, and offline-predicate boundaries on OpenAI Agents SDK 0.19.4 before widening the supported range.
+Starting commit: 21c2de445f95a20e3886ce734dc0397d0c8b882b
+Deadline state: post-release maintenance; original graph complete
+Approach: Add an explicit failing boundary test, exercise the real public SDK fixture on the 0.18.3 floor and 0.19.4 ceiling, then review and pin safe dependency/action updates by full commit SHA.
+Commands: temporary 0.19.4 probe worktree; `python -m pytest` focused compatibility/privacy suite; `python -m scripts.verify`; `python -m pip_audit --strict --requirement requirements-audit.txt`; Bandit; secret/policy checks; license inventory; `python -m scripts.final_release_gate`; `python -m scripts.package_matrix_proof`; `python scripts/killer_demo.py`; `python -m scripts.release_gate`
+Result: compatibility, security, exact-head alpha, package, and demo proofs passed locally; immutable legacy release gate blocked on elapsed deadline; exact-head CI pending
+Observed facts: PyPI reports ReproSieve 0.1.0a4 and openai-agents 0.19.4. The temporary ceiling probe passed 92 tests plus 2 subtests and all security checks. The maintained branch passed 113 focused tests plus 2 subtests, then 187 tests plus 5 subtests, Ruff, strict mypy, the immutable contract self-tests, vulnerability audit, Bandit, policy checks, reviewed secret baseline, and license inventory. Clean commit cdc14be passed every `final_release_gate` check, produced byte-identical wheel/sdist rebuilds with installed core/capture smoke tests, and completed the 247-to-5 demo in 10.440 seconds. The immutable contract-v2 `release_gate` remained red only because its original 72-hour bootstrap deadline is historical and expired. PR #23 failed only because its dependency-only edit left the runtime boundary at `<0.19`; PR #21 failed only its deliberate old publishing-action pin assertion.
+Decision: accept 0.19.4 as the reviewed ceiling, keep 0.20+ fail-closed, retain the offline-predicate 0.1 claim, preserve the immutable deadline failure honestly, and continue to exact-head CI without publication.
+Ending commit: cdc14be3083ef4c35c63d09d57cf4a72891e1bad plus pending work-log finalization
+Manual item: none

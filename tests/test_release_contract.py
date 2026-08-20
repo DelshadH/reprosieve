@@ -29,6 +29,7 @@ def test_ci_declares_supported_python_and_portable_reproduction_matrix() -> None
     assert "rs-g13-evidence" in workflow
     assert "actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a" in workflow
     assert "actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c" in workflow
+    assert 'python -m pip install "openai-agents==0.18.3"' in workflow
 
 
 def test_every_ci_checkout_uses_the_exact_evidence_commit() -> None:
@@ -93,7 +94,8 @@ def test_release_workflow_attests_the_reproducibility_checked_artifacts() -> Non
     assert "release-proof/reprosieve.spdx.json" in workflow
     assert "release-proof/*" in workflow
     assert "environment: pypi" in workflow
-    assert "pypa/gh-action-pypi-publish@ba38be9e461d3875417946c167d0b5f3d385a247" in workflow
+    assert "pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33" in workflow
+    assert "actions/attest@508db95dd578ae2727ebd6217d5ba78e4fbda05d" in workflow
     assert workflow.count("id-token: write") == 2
     publish = workflow.split("publish-pypi:", 1)[1]
     assert "actions/checkout@" not in publish
@@ -182,6 +184,9 @@ def test_final_evidence_workflow_is_exact_head_and_attestation_bound() -> None:
     assert "scripts.verify_application_replay_evidence" in workflow
     assert "gh attestation verify" in workflow
     assert "final-decision-receipt" in workflow
+    assert workflow.count(
+        "actions/attest@508db95dd578ae2727ebd6217d5ba78e4fbda05d"
+    ) == 6
 
 
 def test_final_release_gate_declares_current_exact_head_checks() -> None:

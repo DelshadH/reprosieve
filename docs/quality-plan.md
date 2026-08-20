@@ -3,7 +3,7 @@
 | Gate | Required proof | Reproducible evidence |
 |---|---|---|
 | RS-G13 | Clean Python package bootstrap | CI produces attested Python 3.11, 3.12, and 3.13 proof bundles containing reproducible wheel/sdist builds, both-distribution clean installs, core and capture-extra CLI flows, metadata/entry-point/schema parity, `SHA256SUMS`, and deterministic SPDX SBOM output. |
-| RS-G01 | Official-adapter capture | `test_public_processor_captures_real_sdk_spans_without_duplicate_export` uses real 0.18.3 public spans and proves the replaced canary processor receives zero calls. |
+| RS-G01 | Official-adapter capture | `test_public_processor_captures_real_sdk_spans_without_duplicate_export` runs against the real 0.18.3 floor and 0.19.4 ceiling public spans and proves the replaced canary processor receives zero calls. |
 | RS-G02 | Before-disk redaction | `test_openai_adapter.py`, `test_capsule.py`, `test_redact.py`, and CLI capture tests byte-scan synthetic canaries. |
 | RS-G03 | Deterministic capsule | `test_capsule.py` proves byte equality and rejects traversal, duplicate names, symlinks, expansion, excess size, corruption, and hash mismatch. |
 | RS-G04 | Offline predicate reproduction | `test_replay.py`, predicate isolation tests, and standalone export tests prove recorded values are materialized deterministically and the declared predicate reproduces with provider keys absent and network denied. Import/probe tests establish that the materializer has no provider or original-tool execution interface. Application replay declarations fail closed. |

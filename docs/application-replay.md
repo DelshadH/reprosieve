@@ -96,7 +96,7 @@ replay.
 
 The first adapter supports:
 
-- OpenAI Agents SDK `0.18.3`;
+- OpenAI Agents SDK `0.18.3` through `0.19.4`;
 - one non-streaming `Runner.run()` invocation;
 - public `Model` and simple public `FunctionTool` interfaces;
 - message and function-call model outputs;
